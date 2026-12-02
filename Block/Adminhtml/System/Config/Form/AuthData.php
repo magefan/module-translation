@@ -76,11 +76,16 @@ class AuthData extends \Magento\Config\Block\System\Config\Form\Field
             $i = 0;
             try {
                 foreach ($this->json->unserialize($data) as $configTitle => $configValue) {
+                    if (!is_scalar($configValue)) {
+                        continue;
+                    }
                     $i++;
-                    $shownValue = in_array($configTitle, self::SECRET_CONTENT_FIELDS) ? '**************' : $configValue;
+                    $shownValue = in_array($configTitle, self::SECRET_CONTENT_FIELDS, true)
+                        ? '**************'
+                        : (string)$configValue;
                     $configOptionHtml .= '  <tr class="' . ($i%2 ? '_odd-row' : '') . '">
-                    <td><div class="data-grid-cell-content">' . $configTitle . '</div></td>
-                    <td><div class="data-grid-cell-content">' . $shownValue . '</div></td>
+                    <td><div class="data-grid-cell-content">' . $this->escapeHtml((string)$configTitle) . '</div></td>
+                    <td><div class="data-grid-cell-content">' . $this->escapeHtml($shownValue) . '</div></td>
                     </tr>';
                 }
             } catch (\Exception $exception) {

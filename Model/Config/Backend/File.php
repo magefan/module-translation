@@ -101,27 +101,45 @@ class File extends \Magento\Config\Model\Config\Backend\File
         try {
             $values = $this->getValue();
 
-            if (!empty($values['delete'])) {
-                $encryptedContent = null;
+            if (is_array($values) && !empty($values['delete'])) {
                 $this->configWriter->delete(
                     Config::XML_PATH_GOOGLE_V3_CONFIG_FILE_NAME,
                     $this->getScope(),
                     $this->getScopeId()
                 );
-            } else {
-                if ($values['type'] === 'application/json') {
-                    $jsonContent = $this->fileDriver->fileGetContents($values['tmp_name']);
-                    $encryptedContent = $this->encryptor->encrypt($jsonContent);
-                }
+                $this->configWriter->save(
+                    Config::XML_PATH_GOOGLE_V3_AUTH_DATA,
+                    null,
+                    $this->getScope(),
+                    $this->getScopeId()
+                );
+                return;
+            }
+
+            /*
+             * Take the file only from $_FILES (never from the POSTed value, which is user-controlled)
+             * and make sure it is a real HTTP upload. Otherwise any local file path could be read.
+             */
+            $tmpName = (string)$this->_requestData->getTmpName($this->getPath());
+            // phpcs:ignore Magento2.Functions.DiscouragedFunction
+            if (!$tmpName || !is_uploaded_file($tmpName)) {
+                // No new file uploaded - keep the existing auth data
+                return;
+            }
+
+            $jsonContent = (string)$this->fileDriver->fileGetContents($tmpName);
+            $decoded = json_decode($jsonContent, true);
+            if (!is_array($decoded)) {
+                // Not a JSON key file (e.g. the placeholder file set by ConfigFile frontend model) - keep existing data
+                return;
             }
 
             $this->configWriter->save(
                 Config::XML_PATH_GOOGLE_V3_AUTH_DATA,
-                $encryptedContent,
+                $this->encryptor->encrypt($jsonContent),
                 $this->getScope(),
                 $this->getScopeId()
             );
-            $this->fileDriver->deleteFile($values['tmp_name']);
         } catch (\Exception $e) {
             $this->_logger->error('Magefan Translation: ' . $e->getMessage());
         }
