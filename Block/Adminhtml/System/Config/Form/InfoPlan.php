@@ -46,6 +46,7 @@ abstract class InfoPlan extends \Magefan\Community\Block\Adminhtml\System\Config
         }
 
         $html = '';
+        $textHtml = '';
 
         if ($text = $this->getText()) {
             $textHtml = '<div style="padding:10px;background-color:#f8f8f8;border:1px solid #ddd;margin-bottom:7px;">';
@@ -55,6 +56,7 @@ abstract class InfoPlan extends \Magefan\Community\Block\Adminhtml\System\Config
             $textHtml .= '</div>';
         }
 
+        $textJson = json_encode($textHtml, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
         $plan = ($this->getMinPlan() == 'Extra') ? 'Extra' : 'Plus or Extra';
 
         $script = '
@@ -74,7 +76,7 @@ abstract class InfoPlan extends \Magefan\Community\Block\Adminhtml\System\Config
                                 var $fieldset = $section.find("fieldset:first");
                                 if (!$fieldset.data("mfftext")) {
                                     $fieldset.data("mfftext", 1);
-                                    $fieldset.prepend(\'' . $textHtml . '\');
+                                    $fieldset.prepend(' . $textJson . ');
                                 }
                             }
 

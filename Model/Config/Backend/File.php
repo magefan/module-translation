@@ -40,6 +40,11 @@ class File extends \Magento\Config\Model\Config\Backend\File
     private $fileDriver;
 
     /**
+     * @var RequestInterface
+     */
+    private $request;
+
+    /**
      * Initialize dependencies.
      *
      * @param Context $context

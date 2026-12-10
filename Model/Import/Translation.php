@@ -4,6 +4,8 @@
  * Please visit Magefan.com for license details (https://magefan.com/end-user-license-agreement).
  */
 
+declare(strict_types=1);
+
 namespace Magefan\Translation\Model\Import;
 
 use Magefan\Translation\Model\Import\Translation\RowValidatorInterface as ValidatorInterface;
@@ -127,6 +129,7 @@ class Translation extends \Magento\ImportExport\Model\Import\Entity\AbstractEnti
         \Magento\Framework\Event\ManagerInterface $eventManager,
         StoreManagerInterface $storeManager
     ) {
+        $this->string = $string;
         $this->jsonHelper = $jsonHelper;
         $this->_importExportData = $importExportData;
         $this->_resourceHelper = $resourceHelper;
