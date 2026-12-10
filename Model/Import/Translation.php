@@ -4,6 +4,8 @@
  * Please visit Magefan.com for license details (https://magefan.com/end-user-license-agreement).
  */
 
+declare(strict_types=1);
+
 namespace Magefan\Translation\Model\Import;
 
 use Magefan\Translation\Model\Import\Translation\RowValidatorInterface as ValidatorInterface;

@@ -4,6 +4,8 @@
  * Please visit Magefan.com for license details (https://magefan.com/end-user-license-agreement).
  */
 
+declare(strict_types=1);
+
 namespace Magefan\Translation\Model;
 
 use Magefan\Translation\Api\Data;
@@ -142,7 +144,7 @@ class TranslationRepository implements TranslationRepositoryInterface
         if (!$translation->getId()) {
             throw new NoSuchEntityException(__('Translation with id "%1" does not exist.', $id));
         }
-        return \GuzzleHttp\json_encode($translation->getData());
+        return json_encode($translation->getData());
     }
 
     /**
