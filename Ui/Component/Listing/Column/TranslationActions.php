@@ -78,6 +78,7 @@ class TranslationActions extends Column
                     $item[$name]['delete'] = [
                         'href' => $this->urlBuilder->getUrl(self::CMS_URL_PATH_DELETE, ['key_id' => $item['key_id']]),
                         'label' => __('Delete'),
+                        'post' => true,
                         'confirm' => [
                             'title' => __('Delete %1', $title),
                             'message' => __('Are you sure you want to delete a %1 record?', $title)

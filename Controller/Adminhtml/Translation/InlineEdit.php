@@ -10,8 +10,9 @@ use Magento\Backend\App\Action\Context;
 use Magefan\Translation\Api\TranslationRepositoryInterface as TranslationRepository;
 use Magento\Framework\Controller\Result\JsonFactory;
 use Magefan\Translation\Api\Data\TranslationInterface;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 
-class InlineEdit extends \Magento\Backend\App\Action
+class InlineEdit extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
     /**
      * Authorization level of a basic admin session

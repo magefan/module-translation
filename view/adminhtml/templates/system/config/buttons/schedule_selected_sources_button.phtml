@@ -18,15 +18,15 @@
 </div>
 
 <?php $script = "
-    require(['jquery', 'Magento_Ui/js/modal/confirm'], function($, confirmation) {
+    require(['jquery', 'Magento_Ui/js/modal/confirm', 'mage/dataPost'], function($, confirmation, dataPost) {
         $('#" . $escaper->escapeHtml($block->getId()) . "').on('click', function(event){
             event.preventDefault;
-            var baseUrl = '" . $escaper->escapeUrl($block->getScheduleSelectedSourcesUrl()) . "';
+            var url = '" . $escaper->escapeJs($block->getScheduleSelectedSourcesUrl()) . "';
             var selectEl = document.getElementById('mftranslation_auto_translation_schedule_translation_source');
             var selectedOptions = selectEl ? Array.from(selectEl.selectedOptions) : [];
             var selected = selectedOptions.map(function(o) { return o.value; });
-            var query = selected.map(function(v) { return 'sources[]=' + encodeURIComponent(v); }).join('&');
-            var url = query ? baseUrl + '?' + query : baseUrl;
+            var postData = {form_key: window.FORM_KEY};
+            selected.forEach(function(v, i) { postData['sources[' + i + ']'] = v; });
             var listHtml = selectedOptions.length
                 ? '<ul style=\"margin:10px 0 0 18px;list-style:disc\">'
                     + selectedOptions.map(function(o) {
@@ -42,7 +42,7 @@
                     . "' + listHtml,
                 actions: {
                     confirm: function () {
-                        if (selectedOptions.length) { window.location = url; }
+                        if (selectedOptions.length) { dataPost().postData({action: url, data: postData}); }
                     },
                 }
             });

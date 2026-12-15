@@ -6,7 +6,9 @@
 
 namespace Magefan\Translation\Controller\Adminhtml\Translation;
 
-class Index extends \Magento\Backend\App\Action
+use Magento\Framework\App\Action\HttpGetActionInterface;
+
+class Index extends \Magento\Backend\App\Action implements HttpGetActionInterface
 {
     /**
      * Authorization level of a basic admin session
