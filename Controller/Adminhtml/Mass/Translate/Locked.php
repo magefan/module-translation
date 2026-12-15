@@ -10,8 +10,9 @@ namespace Magefan\Translation\Controller\Adminhtml\Mass\Translate;
 
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 
-class Locked extends Action
+class Locked extends Action implements HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Magento_Backend::admin';
 

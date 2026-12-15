@@ -8,8 +8,9 @@ namespace Magefan\Translation\Controller\Adminhtml\Translation;
 
 use Magento\Backend\App\Action;
 use Magefan\Translation\Api\TranslationRepositoryInterface as TranslationRepository;
+use Magento\Framework\App\Action\HttpGetActionInterface;
 
-class Edit extends \Magento\Backend\App\Action
+class Edit extends \Magento\Backend\App\Action implements HttpGetActionInterface
 {
     /**
      * Authorization level of a basic admin session

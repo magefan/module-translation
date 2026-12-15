@@ -10,8 +10,9 @@ use Magento\Framework\Controller\ResultFactory;
 use Magento\Backend\App\Action\Context;
 use Magento\Ui\Component\MassAction\Filter;
 use Magefan\Translation\Model\ResourceModel\Translation\CollectionFactory;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 
-class MassDelete extends \Magento\Backend\App\Action
+class MassDelete extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
     /**
      * Authorization level of a basic admin session
