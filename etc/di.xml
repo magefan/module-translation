@@ -15,6 +15,13 @@
                 type="Magefan\Translation\Model\TranslationRepository" />
     <preference for="Magefan\Translation\Api\ConfigInterface"
                 type="Magefan\Translation\Model\Config" />
+    <!-- DateTime -> Timezone -> admin locale resolver starts the admin session; js-translation.json is generated
+         by static.php without the admin cookie, so a new session would replace the logged-in one -->
+    <type name="Magefan\Translation\Model\Config">
+        <arguments>
+            <argument name="dateTime" xsi:type="object">Magento\Framework\Stdlib\DateTime\DateTime\Proxy</argument>
+        </arguments>
+    </type>
     <virtualType name="TranslationGridDataProvider" type="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
         <arguments>
             <argument name="collection" xsi:type="object" shared="false">Magefan\Translation\Model\ResourceModel\Translation\Collection</argument>
